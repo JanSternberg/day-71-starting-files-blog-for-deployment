@@ -33,10 +33,10 @@ This will install the packages from the requirements.txt for this project.
 
 
 app = Flask(__name__)
-config_file = os.environ.get("CONFIG_FILES")
-config_file_name = "blog-for-deployment.yaml"
-configs = read_yaml(config_file, config_file_name)
-app.config["SECRET_KEY"] = configs["secret_key"]
+#  config_file = os.environ.get("CONFIG_FILES")
+#  config_file_name = "blog-for-deployment.yaml"
+#  configs = read_yaml(config_file, config_file_name)
+app.config["SECRET_KEY"] = os.environ.get["FLASK_KEY"]
 ckeditor = CKEditor(app)
 Bootstrap5(app)
 
@@ -68,7 +68,7 @@ class Base(DeclarativeBase):
     pass
 
 
-app.config["SQLALCHEMY_DATABASE_URI"] = configs["SQLALCHEMY_DATABASE_URI"]
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("SQLALCHEMY_DATABASE_URI")
 db = SQLAlchemy(model_class=Base)
 db.init_app(app)
 
